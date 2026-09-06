@@ -1,23 +1,9 @@
-import { db } from "../db/index.js";
-import { accounts } from "../db/schema.js";
+import { db } from "../../db/index.js";
+import { accounts } from "../../db/schema.js";
 import { eq } from "drizzle-orm";
-import { createAccountSchema } from "../schemas/account.schemas.js";
+import { createAccountSchema } from "../../schemas/account.schemas.js";
 import z from "zod";
 import type { Request, Response } from "express";
-
-export const hello = (req: Request, res: Response) => {
-  res.send("Hello!");
-};
-
-export const hey = (req: Request, res: Response) => {
-  res.send("Hey!");
-};
-
-export const greet = (req: Request, res: Response) => {
-  const { name, age } = req.body;
-
-  res.send(`Hello, ${name}! your age is ${age}`);
-};
 
 export const createAccount = async (req: Request, res: Response) => {
   const result = createAccountSchema.safeParse(req.body);
