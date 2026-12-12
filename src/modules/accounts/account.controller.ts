@@ -1,7 +1,7 @@
 import { db } from "../../db/index.js";
 import { accounts } from "../../db/schema.js";
 import { eq } from "drizzle-orm";
-import { createAccountSchema } from "../../schemas/account.schemas.js";
+import { createAccountSchema } from "./account.validation.js";
 import z from "zod";
 import type { Request, Response } from "express";
 
