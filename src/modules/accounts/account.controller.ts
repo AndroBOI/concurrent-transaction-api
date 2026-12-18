@@ -26,7 +26,7 @@ export const createAccount = async (req: Request, res: Response) => {
       })
       .returning();
 
-    return res.status(201).json(newAccount);
+    return res.status(201).json(newAccount[0]);
   } catch (error: any) {
     console.error(error);
 
@@ -59,5 +59,5 @@ export const getAccountById = async (req: Request, res: Response) => {
     return res.status(404).json({ message: "Account not found" });
   }
 
-  return res.json(account);
+  return res.json(account[0]);
 };
